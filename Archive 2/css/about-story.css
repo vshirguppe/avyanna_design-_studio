@@ -42,6 +42,14 @@
 .av-story .av-sofar .av-txt p+p{margin-top:1.4em}
 .av-story .av-sofar.in .av-txt{clip-path:inset(0)}
 
+@media (min-width:960px){
+  .av-story .av-sofar{display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;column-gap:clamp(28px,3.5vw,64px)}
+  .av-story .av-sofar__left{position:relative;display:block;flex:0 0 clamp(382.8px,27.72vw,422.4px);width:clamp(382.8px,27.72vw,422.4px);align-self:stretch;min-height:0}
+  .av-story .av-sofar .av-txt{flex:0 0 auto;width:min(60ch,calc(80.5vw - 305px));max-width:none}
+  .av-story .av-sofar__media{position:absolute;top:-10px;left:0;width:100%;height:calc(100% + 20px);max-height:none;margin:0}
+  .av-story .av-sofar__media .journey-video{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;max-width:100%;object-fit:cover;object-position:center}
+}
+
 /* team film */
 .av-story .av-film{position:relative;height:calc(100vh + 4 * 85vh);background:#000;color:var(--av-stone)}
 .av-story .av-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(240px,32%) 1fr;align-items:center;padding:90px clamp(20px,5vw,72px) 0}

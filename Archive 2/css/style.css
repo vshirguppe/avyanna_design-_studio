@@ -988,7 +988,7 @@ body {
   z-index: 999;
   min-height: 80px; }
   .navbar .icon-bar {
-    color: var(--body-color) ; }
+    color: #222; }
   .navbar .navbar-nav .nav-link {
     font-size: 13px;
     font-weight: 400;
