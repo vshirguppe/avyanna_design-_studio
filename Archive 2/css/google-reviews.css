@@ -1,0 +1,841 @@
+/* =========================================================
+   Google Reviews section
+   ========================================================= */
+
+.google-reviews {
+  position: relative;
+  padding: 110px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 8% 0%, rgba(255, 255, 255, 0.72), transparent 65%),
+    linear-gradient(180deg, #f5f1eb 0%, #ece5db 100%);
+  background-color: #f1ece5;
+}
+
+.google-reviews .container {
+  position: relative;
+  z-index: 1;
+}
+
+.gr-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.gr-shell {
+  padding: 46px 48px 34px;
+  background: #ffffff;
+  border: 1px solid rgba(32, 33, 36, 0.08);
+  border-radius: 30px;
+  -webkit-box-shadow: 0 28px 80px rgba(32, 33, 36, 0.1), 0 2px 8px rgba(32, 33, 36, 0.04);
+  box-shadow: 0 28px 80px rgba(32, 33, 36, 0.1), 0 2px 8px rgba(32, 33, 36, 0.04);
+}
+
+.gr-header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 36px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #eceff1;
+}
+
+.gr-brand {
+  min-width: 0;
+}
+
+.gr-heading-row {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.gr-glogo {
+  display: block;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+}
+
+.gr-glogo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gr-title {
+  margin: 0;
+  color: #202124;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+.gr-summary {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 12px;
+}
+
+.gr-stars {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 3px;
+  color: #fbbc04;
+  line-height: 1;
+}
+
+.gr-star {
+  display: block;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.gr-stars-lg .gr-star {
+  width: 20px;
+  height: 20px;
+}
+
+.gr-rating-line {
+  margin: 0;
+  color: #5f6368;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.gr-rating-line strong {
+  color: #202124;
+  font-weight: 600;
+}
+
+.gr-rating-line a {
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.gr-rating-line a:hover,
+.gr-rating-line a:focus {
+  color: #174ea6;
+  text-decoration: underline;
+}
+
+.gr-btn {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 9px;
+  padding: 13px 22px;
+  color: #ffffff;
+  background: #1a73e8;
+  border: 1px solid #1a73e8;
+  border-radius: 999px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-box-shadow: 0 1px 3px rgba(26, 115, 232, 0.24), 0 8px 20px rgba(26, 115, 232, 0.18);
+  box-shadow: 0 1px 3px rgba(26, 115, 232, 0.24), 0 8px 20px rgba(26, 115, 232, 0.18);
+  -webkit-transition: background-color 0.2s ease, border-color 0.2s ease, -webkit-transform 0.2s ease, -webkit-box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gr-btn svg {
+  width: 16px;
+  height: 16px;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.gr-btn:hover,
+.gr-btn:focus {
+  color: #ffffff;
+  background: #1765cc;
+  border-color: #1765cc;
+  -webkit-transform: translateY(-1px);
+  -ms-transform: translateY(-1px);
+  transform: translateY(-1px);
+  -webkit-box-shadow: 0 2px 6px rgba(26, 115, 232, 0.28), 0 12px 26px rgba(26, 115, 232, 0.22);
+  box-shadow: 0 2px 6px rgba(26, 115, 232, 0.28), 0 12px 26px rgba(26, 115, 232, 0.22);
+}
+
+.gr-btn:focus-visible {
+  outline: 3px solid rgba(26, 115, 232, 0.32);
+  outline-offset: 3px;
+}
+
+.gr-carousel {
+  margin-top: 30px;
+}
+
+.gr-track {
+  margin: 0 -10px;
+}
+
+.gr-track.slick-dotted {
+  margin-bottom: 0;
+}
+
+.gr-track .slick-list {
+  overflow: hidden;
+  padding: 4px 0 6px;
+}
+
+.gr-track .slick-track {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -webkit-box-align: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+}
+
+.gr-track .slick-slide {
+  float: none;
+  height: auto;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+}
+
+.gr-track .slick-slide > div {
+  height: 100%;
+}
+
+.gr-track.gr-has-expanded .slick-slide > div,
+.gr-track.gr-has-expanded .gr-review,
+.gr-track.gr-has-expanded .gr-card {
+  height: auto;
+}
+
+.gr-review {
+  height: 100%;
+  padding: 0 10px;
+}
+
+.gr-card {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  height: 100%;
+  min-height: 355px;
+  padding: 24px 24px 22px;
+  background: #fbfbfc;
+  border: 1px solid #e6e9ec;
+  border-radius: 18px;
+  -webkit-transition: border-color 0.25s ease, -webkit-box-shadow 0.25s ease, -webkit-transform 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.gr-card:hover {
+  border-color: #d8dde2;
+  -webkit-box-shadow: 0 12px 32px rgba(32, 33, 36, 0.07);
+  box-shadow: 0 12px 32px rgba(32, 33, 36, 0.07);
+}
+
+.gr-review-top {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 22px;
+  margin-bottom: 16px;
+}
+
+.gr-quote-mark {
+  display: block;
+  width: 32px;
+  height: 32px;
+  -ms-flex-preferred-size: 32px;
+  flex-basis: 32px;
+  color: #d8c7ad;
+  fill: currentColor;
+}
+
+.gr-review-body {
+  position: relative;
+  margin: 0;
+  color: #3c4043;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.gr-review-body p {
+  margin: 0 0 12px;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.gr-review-body p:last-child {
+  margin-bottom: 0;
+}
+
+.gr-review-body.gr-collapsed {
+  position: relative;
+  max-height: calc(1.7em * 8);
+  overflow: hidden;
+}
+
+.gr-review-body.gr-collapsed::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 54px;
+  pointer-events: none;
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(251, 251, 252, 0)), to(#fbfbfc));
+  background: -webkit-linear-gradient(top, rgba(251, 251, 252, 0), #fbfbfc);
+  background: -o-linear-gradient(top, rgba(251, 251, 252, 0), #fbfbfc);
+  background: linear-gradient(180deg, rgba(251, 251, 252, 0), #fbfbfc);
+}
+
+.gr-read-more {
+  -ms-flex-item-align: start;
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 0;
+  color: #1a73e8;
+  background: transparent;
+  border: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.gr-read-more:hover,
+.gr-read-more:focus {
+  color: #174ea6;
+  text-decoration: underline;
+}
+
+.gr-read-more:focus-visible {
+  outline: 3px solid rgba(26, 115, 232, 0.28);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.gr-reviewer {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #eceff1;
+}
+
+.gr-avatar {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 46px;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  color: #5b4636;
+  background: #ebe4da;
+  border: 1px solid rgba(122, 90, 60, 0.12);
+  border-radius: 50%;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.gr-avatar--stone {
+  background: #ebe4da;
+}
+
+.gr-avatar--sand {
+  background: #e4dacd;
+}
+
+.gr-avatar--oat {
+  background: #efeae3;
+}
+
+.gr-avatar--taupe {
+  background: #ded4c7;
+}
+
+.gr-avatar-initials {
+  line-height: 1;
+}
+
+.gr-reviewer-info {
+  min-width: 0;
+}
+
+.gr-name {
+  margin: 0 0 3px;
+  overflow: hidden;
+  color: #202124;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gr-reviewer-sub {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #70757a;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.gr-meta-sep {
+  color: #bdc1c6;
+}
+
+.gr-google-badge {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 28px;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  background: #ffffff;
+  border: 1px solid #eceff1;
+  border-radius: 50%;
+}
+
+.gr-google-badge svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gr-controls {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 28px;
+}
+
+.gr-arrows {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  pointer-events: none;
+  -webkit-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+
+.gr-arrow {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: #3c4043;
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-box-shadow: 0 2px 6px rgba(32, 33, 36, 0.06);
+  box-shadow: 0 2px 6px rgba(32, 33, 36, 0.06);
+  -webkit-transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, -webkit-box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gr-arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.gr-arrow:hover,
+.gr-arrow:focus {
+  color: #1a73e8;
+  background: #f1f3f4;
+  border-color: #c6dafc;
+}
+
+.gr-arrow:focus-visible {
+  outline: 3px solid rgba(26, 115, 232, 0.3);
+  outline-offset: 2px;
+}
+
+.gr-arrow.slick-disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gr-arrow.slick-disabled:hover {
+  color: #3c4043;
+  background: #ffffff;
+  border-color: #dadce0;
+}
+
+.gr-dots {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+
+.gr-dots .slick-dots {
+  position: static;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gr-dots .slick-dots li {
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+.gr-dots .slick-dots li button {
+  display: block;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  color: transparent;
+  background: #dadce0;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0;
+  line-height: 0;
+  cursor: pointer;
+  -webkit-transition: width 0.2s ease, background-color 0.2s ease;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.gr-dots .slick-dots li button:hover,
+.gr-dots .slick-dots li button:focus {
+  background: #9aa0a6;
+}
+
+.gr-dots .slick-dots li button:focus-visible {
+  outline: 3px solid rgba(26, 115, 232, 0.28);
+  outline-offset: 3px;
+}
+
+.gr-dots .slick-dots li.slick-active button {
+  width: 22px;
+  background: #1a73e8;
+}
+
+.gr-dots .slick-dots li button:before {
+  display: none;
+}
+
+@media screen and (max-width: 1199.98px) {
+  .gr-shell {
+    padding: 40px 38px 32px;
+  }
+
+  .gr-title {
+    font-size: 32px;
+  }
+
+  .gr-card {
+    padding: 22px;
+  }
+}
+
+@media screen and (max-width: 991.98px) {
+  .google-reviews {
+    padding: 90px 0;
+  }
+
+  .gr-shell {
+    padding: 36px 30px 30px;
+    border-radius: 26px;
+  }
+
+  .gr-header {
+    gap: 24px;
+  }
+
+  .gr-title {
+    font-size: 30px;
+  }
+
+  .gr-btn {
+    padding: 12px 18px;
+    font-size: 13.5px;
+  }
+}
+
+@media screen and (max-width: 767.98px) {
+  .google-reviews {
+    padding: 70px 0;
+  }
+
+  .gr-shell {
+    padding: 28px 20px 26px;
+    border-radius: 22px;
+  }
+
+  .gr-header {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: stretch;
+    -ms-flex-align: stretch;
+    align-items: stretch;
+    gap: 20px;
+    padding-bottom: 24px;
+  }
+
+  .gr-title {
+    font-size: 27px;
+  }
+
+  .gr-glogo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .gr-summary {
+    margin-top: 10px;
+  }
+
+  .gr-btn {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 14px;
+  }
+
+  .gr-carousel {
+    margin-top: 24px;
+  }
+
+  .gr-review {
+    padding: 0 6px;
+  }
+
+  .gr-track {
+    margin: 0 -6px;
+  }
+
+  .gr-card {
+    min-height: 330px;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .gr-review-body {
+    font-size: 14px;
+    line-height: 1.68;
+  }
+
+  .gr-review-body.gr-collapsed {
+    max-height: calc(1.68em * 8);
+  }
+
+  .gr-controls {
+    margin-top: 22px;
+  }
+
+  .gr-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media screen and (max-width: 479.98px) {
+  .google-reviews {
+    padding: 60px 0;
+  }
+
+  .gr-shell {
+    padding: 24px 14px 22px;
+    border-radius: 20px;
+  }
+
+  .gr-title {
+    font-size: 23px;
+    letter-spacing: -0.4px;
+  }
+
+  .gr-glogo {
+    width: 27px;
+    height: 27px;
+  }
+
+  .gr-stars .gr-star {
+    width: 16px;
+    height: 16px;
+  }
+
+  .gr-stars-lg .gr-star {
+    width: 18px;
+    height: 18px;
+  }
+
+  .gr-rating-line {
+    font-size: 12.5px;
+  }
+
+  .gr-review {
+    padding: 0 4px;
+  }
+
+  .gr-track {
+    margin: 0 -4px;
+  }
+
+  .gr-card {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .gr-name {
+    font-size: 14px;
+  }
+
+  .gr-avatar {
+    width: 42px;
+    height: 42px;
+    -ms-flex-preferred-size: 42px;
+    flex-basis: 42px;
+    font-size: 18px;
+  }
+
+  .gr-quote-mark {
+    width: 28px;
+    height: 28px;
+    -ms-flex-preferred-size: 28px;
+    flex-basis: 28px;
+  }
+}

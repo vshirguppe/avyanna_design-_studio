@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Project | Avyanna Design Studio</title>
+<link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/site-footer.css" />
+<style>
+:root{--top-title:#74532b;--body-color:#c5baa885;--title-dark:#1a1917;--muted:#555;--top:97px;--bot:67px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#fff}
+html,body{height:100%}
+body{font-family:'Poppins',sans-serif;color:var(--title-dark);background:var(--body-color);line-height:1.5;overflow-x:hidden;overflow-y:auto}
+a{color:inherit;text-decoration:none}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;height:var(--top);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px 18px;z-index:5;background:var(--body-color)}
+.brand{font-size:28px;font-weight:300;line-height:1.1;white-space:nowrap}
+.brand b{font-weight:700;color:var(--top-title)}
+.bar nav{display:flex;gap:34px}
+.bar nav a{font-size:15px;color:#666;transition:color .2s}
+.bar nav a:hover,.bar nav a.on{color:var(--top-title)}
+.bar .social-icon{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.bar .social-icon a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;font-size:13px;border:1px solid rgba(102,102,102,.35);border-radius:50%;color:#666;transition:color .2s,border-color .2s}
+.bar .social-icon a:hover{color:var(--top-title);border-color:var(--top-title)}
+a:focus-visible,.rail:focus-visible,.cmp:focus-visible,.track:focus-visible{outline:2px solid var(--top-title);outline-offset:3px}
+
+/* ---------- horizontal gallery ---------- */
+.rail{position:relative;height:calc(100vh - var(--top) - var(--bot));overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.strip{display:flex;gap:50px;height:100%;width:max-content;padding:0 19px}
+.strip>*{flex:none;height:100%}
+.strip img{display:block;width:auto;height:100%;user-select:none;-webkit-user-drag:none;background:#cfc6b6;min-width:120px}
+
+.panel{width:240px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:1.55}
+.panel h1{font-size:24px;font-weight:400;line-height:1.2}
+.panel .loc{font-size:14px;margin-top:2px}
+.panel .yr{color:var(--top-title);font-size:13px;margin-top:6px}
+.panel p+p{margin-top:6px}
+.panel b{font-weight:400;color:var(--top-title)}
+.text{width:290px;font-size:12px;font-weight:300;color:var(--muted);text-align:justify;line-height:1.7}
+.text h2{font-size:14px;font-weight:600;color:var(--title-dark);margin-bottom:8px;text-align:left}
+
+/* ---------- before / after ---------- */
+.cmp{position:relative;width:min(720px,60vw);overflow:hidden;cursor:ew-resize;touch-action:none;--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#000}
+.cmp i::after{content:"\2039  \203A";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#000;color:#fff;font-style:normal;font-size:18px;line-height:34px;text-align:center;white-space:pre;letter-spacing:-1px}
+
+/* ---------- progress track ---------- */
+.track{position:relative;left:auto;right:auto;bottom:auto;height:20px;margin:10px 35px 32px;cursor:pointer;touch-action:none}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#8c8c8c}
+.dot{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--top-title)}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  .bar{height:auto;display:flex;flex-wrap:wrap;gap:8px 22px;padding:20px}
+  .bar nav{gap:18px;flex-wrap:wrap}
+  .rail{height:66vh;min-height:380px}
+  .track{margin:14px 20px 24px}
+  .panel{width:210px}.text{width:250px}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="index.html">Avyanna <b>Design Studio</b></a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">Our Studio</a>
+    <a href="project.html" class="on">Project</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div data-site-social></div>
+</header>
+
+<main class="rail" id="rail" tabindex="0" aria-label="Project gallery"><div class="strip" id="strip"></div></main>
+<div class="track" id="track" role="slider" tabindex="0" aria-label="Gallery position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="dot" id="dot"></div></div>
+
+<script src="js/projects-data.js"></script>
+<script>
+/* ---------- pick project from ?p=slug ---------- */
+var id = new URLSearchParams(location.search).get('p');
+var P = PROJECTS.filter(function (x) { return x.id === id; })[0] || PROJECTS[0];
+document.title = P.name + ' | Avyanna Design Studio';
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+var row = function (l, v) { return '<p><b>' + l + ':</b> ' + esc(v) + '</p>'; };
+
+/* ---------- build gallery ---------- */
+var html = P.gallery.map(function (g) {
+  if (g === 'title') return '<section class="panel"><div><h1>' + esc(P.name) + '</h1><p class="loc">' + esc(P.loc) + '</p><p class="yr">' + esc(P.year) + '</p></div><div>' + row('Designed by (Firm Name)', P.firm) + row('Project Type', P.type) + '</div></section>';
+  if (g === 'info')  return '<section class="panel"><div>' + row('Project Name', P.name) + row('Designed by (Firm Name)', P.firm) + '</div><div>' + row('Location', P.loc) + row('Project Size', P.size) + row('Completed', P.year) + '</div></section>';
+  if (g.img)  return '<img src="' + encodeURI(g.img) + '" alt="' + esc(P.name) + '" draggable="false" />';
+  if (g.text) return '<section class="panel text">' + '<div>' + (g.head ? '<h2>' + esc(g.head) + '</h2>' : '') + '<p>' + esc(g.text[0]) + '</p></div>' + (g.text[1] ? '<p>' + esc(g.text[1]) + '</p>' : '') + '</section>';
+  if (g.compare) return '<div class="cmp" tabindex="0" role="slider" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img src="' + encodeURI(g.compare[1]) + '" alt="After" draggable="false" /><img class="before" src="' + encodeURI(g.compare[0]) + '" alt="Before" draggable="false" /><i></i></div>';
+  return '';
+}).join('');
+document.getElementById('strip').innerHTML = html;
+
+/* ---------- smooth wheel -> horizontal scroll ---------- */
+var rail = document.getElementById('rail'), dot = document.getElementById('dot'), track = document.getElementById('track');
+var target = 0, anim = 0, max = 0;
+var measure = function () { max = Math.max(0, rail.scrollWidth - rail.clientWidth); };
+var clamp = function (v) { return Math.max(0, Math.min(max, v)); };
+function step() {
+  var d = target - rail.scrollLeft, s = d * 0.12;
+  if (Math.abs(d) < 1) { rail.scrollLeft = target; anim = 0; return; }
+  if (Math.abs(s) < 1) s = d > 0 ? 1 : -1;
+  rail.scrollLeft += s; anim = requestAnimationFrame(step);
+}
+function go(v) { measure(); target = clamp(v); if (!anim) anim = requestAnimationFrame(step); }
+window.addEventListener('wheel', function (e) {
+  if (innerWidth <= 900 || e.target.closest('.cmp') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  e.preventDefault(); go(target + (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX));
+}, { passive: false });
+rail.addEventListener('keydown', function (e) {
+  var k = { ArrowRight: 200, ArrowLeft: -200, PageDown: rail.clientWidth * .8, PageUp: -rail.clientWidth * .8, Home: -1e9, End: 1e9 }[e.key];
+  if (k !== undefined) { e.preventDefault(); go(target + k); }
+});
+rail.addEventListener('scroll', function () {
+  measure(); if (!anim) target = rail.scrollLeft;
+  var r = max ? rail.scrollLeft / max : 0;
+  dot.style.left = (r * 100) + '%'; track.setAttribute('aria-valuenow', Math.round(r * 100));
+}, { passive: true });
+window.addEventListener('resize', function () { measure(); target = clamp(target); });
+Array.prototype.forEach.call(document.images, function (im) { im.addEventListener('load', measure); });
+measure();
+
+/* ---------- drag / click the progress track ---------- */
+function fromTrack(e) { var b = track.getBoundingClientRect(); measure(); rail.scrollLeft = target = clamp((e.clientX - b.left) / b.width * max); }
+track.addEventListener('pointerdown', function (e) { track.setPointerCapture(e.pointerId); fromTrack(e); track.onpointermove = fromTrack; });
+track.addEventListener('pointerup', function () { track.onpointermove = null; });
+track.addEventListener('keydown', function (e) { var k = { ArrowRight: 200, ArrowLeft: -200 }[e.key]; if (k) { e.preventDefault(); go(target + k); } });
+
+/* ---------- before / after sliders ---------- */
+Array.prototype.forEach.call(document.querySelectorAll('.cmp'), function (c) {
+  var set = function (p) { p = Math.max(0, Math.min(100, p)); c.style.setProperty('--x', p + '%'); c.setAttribute('aria-valuenow', Math.round(p)); };
+  var move = function (e) { var b = c.getBoundingClientRect(); set((e.clientX - b.left) / b.width * 100); };
+  c.addEventListener('pointerdown', function (e) { c.setPointerCapture(e.pointerId); move(e); c.onpointermove = move; });
+  c.addEventListener('pointerup', function () { c.onpointermove = null; });
+  c.addEventListener('keydown', function (e) { var v = parseFloat(c.style.getPropertyValue('--x')) || 50; if (e.key === 'ArrowLeft') set(v - 4); if (e.key === 'ArrowRight') set(v + 4); });
+});
+</script>
+
+  <!-- ==================== Start Footer ==================== -->
+  <div id="site-footer"></div>
+  <!-- ==================== End Footer ==================== -->
+  <script src="js/site-navbar.js"></script>
+  <script src="js/site-footer.js"></script>
+</body>
+</html>

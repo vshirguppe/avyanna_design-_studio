@@ -1,0 +1,37 @@
+/* Image slots for the Avyanna story section.
+   Scoped to .av-story so nothing else on the site is affected.
+   Photo paths are configured in js/about-story-images.js — not here.
+   Colours/fonts/animations of the existing section are untouched. */
+
+.av-story .av-imgs{ display:flex; align-items:flex-start; gap:clamp(12px,2vw,24px); margin-top:clamp(18px,3vw,32px); max-width:100%; }
+.av-story .av-img{ margin:0; position:relative; overflow:hidden; background:rgba(132,99,68,.10); min-width:0; flex:1 1 0; }
+.av-story .av-img img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center;
+  opacity:0; transform:translateY(12px); transition:opacity .9s ease, transform .9s ease; }
+.av-story .av-img.is-loaded img{ opacity:1; transform:none; }
+
+/* side mode (desktop): the whole photo group is lifted out of flow and pinned
+   by the layout script on the opposite side of the timeline line from its text */
+.av-story .av-imgs.is-side{ position:absolute; z-index:1; margin:0; }
+.av-story .av-imgs.is-side .av-img{ flex:1 1 0; }
+
+/* Per-chapter shapes: aspect ratios matched to the reference design.
+   Side mode width is computed by the layout script; these ratios control crop. */
+.av-story .av-imgs[data-ch="c3"] .av-img{ aspect-ratio:16/9; }
+.av-story .av-imgs[data-ch="c4"] .av-img{ aspect-ratio:4/3; }
+.av-story .av-imgs[data-ch="c5"] .av-img{ aspect-ratio:16/9; }
+
+@media (max-width:959px){
+  .av-story .av-imgs.is-inline{
+    width:100%;
+    max-width:100%;
+    margin:clamp(18px,3.5vw,28px) 0 0;
+  }
+}
+
+@media (max-width:767px){
+  .av-story .av-imgs[data-ch="c3"] .av-img,
+  .av-story .av-imgs[data-ch="c5"] .av-img{ aspect-ratio:4/3; }
+}
+@media (prefers-reduced-motion:reduce){
+  .av-story .av-img img{ transition:none; transform:none; }
+}
